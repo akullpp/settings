@@ -1,0 +1,16 @@
+# Stop EditorConfig from searching parent directories for additional rules.
+root = true
+
+[*]
+# Use spaces because they render consistently across editors and terminals.
+indent_style = space
+# Use two spaces to match the JavaScript, JSON, YAML, and web ecosystem defaults in this setup.
+indent_size = 2
+# Store Unix line endings for consistent Git history and command-line tooling.
+end_of_line = lf
+# Save text as UTF-8 so source files support international characters predictably.
+charset = utf-8
+# Remove trailing spaces because they create noisy diffs without changing behavior.
+trim_trailing_whitespace = true
+# End text files with a newline for POSIX compatibility and clean concatenation.
+insert_final_newline = true

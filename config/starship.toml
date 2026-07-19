@@ -1,0 +1,233 @@
+# Point editors and validators to Starship's official configuration schema.
+"$schema" = "https://starship.rs/config-schema.json"
+
+# Separate command output from the next prompt with a blank line.
+add_newline = true
+# Stop scanning a directory quickly so very large repositories do not delay the prompt.
+scan_timeout = 20
+# Allow prompt commands up to one second before treating them as unavailable.
+command_timeout = 1000
+# Do not traverse symlinks while detecting project context because remote targets can be slow.
+follow_symlinks = false
+
+# Arrange repository context on the left and environment context on the right, with the input marker below.
+format = """
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$fill\
+$kubernetes\
+$aws\
+$nodejs\
+$python\
+$golang\
+$kotlin\
+$java\
+$rust\
+$cmd_duration\
+$jobs\
+$time
+$character"""
+
+[fill]
+# Fill unused prompt space so right-side context stays aligned.
+symbol = " "
+
+[directory]
+# Highlight the current path without overpowering command output.
+style = "bold cyan"
+# Show the path followed by a clear read-only marker when relevant.
+format = "[$path]($style)[$read_only]($read_only_style) "
+# Limit deep paths to five components so the prompt remains compact.
+truncation_length = 5
+# Start paths at the repository root because parent folders rarely add useful context.
+truncate_to_repo = true
+# Shorten intermediate folder names to one character in fish-shell style.
+fish_style_pwd_dir_length = 1
+# Use plain text for read-only directories so the symbol works in every font.
+read_only = " ro"
+# Make the read-only warning easy to notice.
+read_only_style = "bold red"
+
+[git_branch]
+# Label branch names explicitly instead of relying on a special icon.
+symbol = "git:"
+# Use purple to group Git information visually.
+style = "bold purple"
+# Show local and remote branch names when they differ.
+format = "[$symbol$branch(:$remote_branch)]($style) "
+# Cap unusually long branch names so they do not consume the prompt.
+truncation_length = 32
+# Mark truncated branch names with a single ellipsis.
+truncation_symbol = "…"
+
+[git_state]
+# Highlight rebase, merge, and bisect state as an action requiring attention.
+style = "bold yellow"
+# Show progress for multi-step Git operations.
+format = "\\([$state( $progress_current/$progress_total)]($style)\\) "
+
+[git_status]
+# Match branch styling so all Git state reads as one group.
+style = "bold purple"
+# Show compact working-tree and upstream status only when it exists.
+format = "([$all_status$ahead_behind]($style) )"
+# Count unresolved conflicts with an equals marker.
+conflicted = "=${count}"
+# Count commits ahead of the upstream branch.
+ahead = "⇡${count}"
+# Count commits behind the upstream branch.
+behind = "⇣${count}"
+# Show both counts when local and upstream histories have diverged.
+diverged = "⇕${ahead_count}/${behind_count}"
+# Count untracked files with a question mark.
+untracked = "?${count}"
+# Count stashes with an asterisk.
+stashed = "*${count}"
+# Count modified files with an exclamation mark.
+modified = "!${count}"
+# Count staged files with a plus sign.
+staged = "+${count}"
+# Count renamed files with a directional marker.
+renamed = "»${count}"
+# Count deleted files with a clear x marker.
+deleted = "x${count}"
+
+[nodejs]
+# Label Node.js versions with readable text.
+symbol = "node:"
+# Use green to match the Node.js ecosystem.
+style = "bold green"
+# Show the active version only inside a detected Node.js project.
+format = "[$symbol$version]($style) "
+# Detect Node.js projects from manifests, version files, and common lockfiles.
+detect_files = ["package.json", ".node-version", ".nvmrc", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb"]
+
+[python]
+# Label Python versions with readable text.
+symbol = "py:"
+# Use yellow to match Python's familiar color palette.
+style = "bold yellow"
+# Show both the runtime and virtual environment when active.
+format = "[$symbol$version( \\($virtualenv\\))]($style) "
+# Detect Python projects from their common dependency and version files.
+detect_files = ["requirements.txt", "pyproject.toml", ".python-version", "Pipfile", "uv.lock"]
+
+[golang]
+# Label Go versions with readable text.
+symbol = "go:"
+# Use cyan to match Go's familiar branding.
+style = "bold cyan"
+# Show the active Go version in detected projects.
+format = "[$symbol$version]($style) "
+
+[kotlin]
+# Label Kotlin versions with readable text.
+symbol = "kt:"
+# Use blue to distinguish Kotlin from the neighboring JVM entry.
+style = "bold blue"
+# Show the active Kotlin version in detected projects.
+format = "[$symbol$version]($style) "
+
+[java]
+# Label Java versions as JVM versions for clarity across distributions.
+symbol = "jvm:"
+# Use red to make the active JVM easy to spot.
+style = "bold red"
+# Show the active Java version in detected projects.
+format = "[$symbol$version]($style) "
+
+[rust]
+# Label Rust versions with readable text.
+symbol = "rs:"
+# Use red to match Rust's strong prompt contrast.
+style = "bold red"
+# Show the active Rust version in detected projects.
+format = "[$symbol$version]($style) "
+
+[aws]
+# Label active AWS profile context explicitly.
+symbol = "aws:"
+# Use yellow so cloud context is visible before running commands.
+style = "bold yellow"
+# Show profile and region only when AWS context is active.
+format = "[$symbol$profile(\\($region\\))]($style) "
+# Avoid displaying AWS when no credentials or profile context exists.
+force_display = false
+
+[kubernetes]
+# Enable Kubernetes context because production mistakes are costly.
+disabled = false
+# Label Kubernetes context with readable text.
+symbol = "k8s:"
+# Use cyan for ordinary cluster context.
+style = "bold cyan"
+# Show the current context and namespace when a Kubernetes project is detected.
+format = "[$symbol$context(\\($namespace\\))]($style) "
+# Detect explicit Kubernetes configuration from the environment.
+detect_env_vars = ["KUBECONFIG"]
+# Detect common Kubernetes project files.
+detect_files = ["Chart.yaml", "kustomization.yaml", "skaffold.yaml", "Tiltfile"]
+# Detect common Kubernetes project directories.
+detect_folders = ["k8s", "kubernetes", "helm", "charts"]
+
+[[kubernetes.contexts]]
+# Match context names that look like production environments.
+context_pattern = ".*(prod|production).*"
+# Display production context in red as a safety warning.
+style = "bold red"
+
+[cmd_duration]
+# Hide timings for quick commands to keep the prompt quiet.
+min_time = 1500
+# Highlight slow command duration in yellow.
+style = "bold yellow"
+# Explain the displayed duration in plain language.
+format = "[took $duration]($style) "
+# Use human-readable durations instead of noisy millisecond precision.
+show_milliseconds = false
+
+[jobs]
+# Label background jobs with readable text.
+symbol = "jobs:"
+# Use blue so job counts remain visible without looking like an error.
+style = "bold blue"
+# Show the number of active jobs.
+format = "[$symbol$number]($style) "
+# Hide the module when no background jobs exist.
+number_threshold = 1
+
+[time]
+# Keep a clock in the prompt for long terminal sessions.
+disabled = false
+# De-emphasize the clock so project state stays primary.
+style = "dimmed white"
+# Display only the formatted time value.
+format = "[$time]($style)"
+# Use a compact 24-hour clock without seconds.
+time_format = "%H:%M"
+
+[character]
+# Use a green prompt marker after successful commands.
+success_symbol = "[❯](bold green)"
+# Use a red prompt marker after failed commands.
+error_symbol = "[❯](bold red)"
+# Use a reversed purple marker when the editor is in Vim command mode.
+vimcmd_symbol = "[❮](bold purple)"
+
+[package]
+# Hide package versions because language modules already provide more useful context.
+disabled = true
+
+[docker_context]
+# Hide Docker context because the default local context adds little information.
+disabled = true
+
+[gcloud]
+# Hide Google Cloud context because it is not part of the current workflow.
+disabled = true
+
+[mise]
+# Hide mise itself because the active language versions are already shown individually.
+disabled = true

@@ -1,0 +1,9 @@
+[tools]
+# Install the current Go release because Go projects use mise rather than Homebrew for the runtime.
+go = "latest"
+# Install the Temurin Java 25 distribution for current JVM development.
+java = "temurin-25"
+# Track the supported Node.js LTS line for stable JavaScript and TypeScript tooling.
+node = "lts"
+# Install the current Python release because projects can pin older versions locally when needed.
+python = "latest"

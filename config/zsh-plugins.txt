@@ -1,0 +1,8 @@
+# Add community completion definitions before zsh builds its completion index.
+zsh-users/zsh-completions kind:fpath path:src
+
+# Suggest commands from history while typing to reduce repeated input.
+zsh-users/zsh-autosuggestions
+
+# Search history by the text already entered when pressing the arrow keys.
+zsh-users/zsh-history-substring-search

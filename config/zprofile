@@ -1,0 +1,33 @@
+# Ask Homebrew for the correct paths on Apple Silicon or Intel Macs so login shells can find installed tools.
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -x /usr/local/bin/brew ]]; then
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
+
+# Remove duplicate PATH entries so command lookup stays predictable.
+typeset -U path PATH
+
+# Use the standard per-user directory for application configuration when the environment does not provide one.
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+# Use the standard per-user directory for disposable application caches.
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+# Use the standard per-user directory for persistent application state such as shell history.
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+
+path_dirs=(
+  # Make user-installed scripts available without administrator access.
+  "$HOME/.local/bin"
+  # Put mise shims on PATH so configured language runtimes work before the interactive hook loads.
+  "$HOME/.local/share/mise/shims"
+  # Prefer Homebrew's current PostgreSQL client tools without installing a database server.
+  "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/libpq/bin"
+)
+
+# Add only directories that exist so PATH never contains dead entries.
+for dir in "${path_dirs[@]}"; do
+  [[ -d "$dir" ]] && path=("$dir" $path)
+done
+
+# Export the deduplicated array for programs launched from this shell.
+export PATH

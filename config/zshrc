@@ -1,0 +1,294 @@
+# Stop immediately when this file is sourced by a non-interactive shell.
+[[ -o interactive ]] || return
+
+# Enable the built-in startup profiler only when explicitly requested with ZSH_PROFILE=1.
+if [[ ${ZSH_PROFILE:-0} == 1 ]]; then
+  zmodload zsh/zprof
+fi
+
+# Keep shell caches and state under the standard XDG locations.
+mkdir -p "$XDG_CACHE_HOME/zsh" "$XDG_STATE_HOME/zsh"
+
+# Let bat exit immediately when output fits on one screen.
+export BAT_PAGER="less -FRX"
+# Use Neovim for programs that open an editor.
+export EDITOR="nvim"
+# Make less handle short output, colors, and interrupted pipes cleanly.
+export LESS="-FRX"
+# Render manual pages through bat for readable syntax and paging.
+export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+# Use less as the general-purpose pager.
+export PAGER="less"
+# Use Neovim when a program specifically requests a visual editor.
+export VISUAL="nvim"
+
+# Treat path punctuation as word boundaries so Option-Arrow moves through path components.
+WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
+
+# Store native zsh history outside the home-directory root.
+export HISTFILE="$XDG_STATE_HOME/zsh/history"
+# Keep a large in-memory history for long-running shells.
+export HISTSIZE=200000
+# Persist the same large history across shell sessions.
+export SAVEHIST=200000
+
+# Append history instead of replacing the shared history file.
+setopt APPEND_HISTORY
+# Save command timestamps and durations for better history context.
+setopt EXTENDED_HISTORY
+# Remove older duplicates first when the history reaches its limit.
+setopt HIST_EXPIRE_DUPS_FIRST
+# Skip duplicate entries while searching history.
+setopt HIST_FIND_NO_DUPS
+# Remove older copies whenever a repeated command is saved.
+setopt HIST_IGNORE_ALL_DUPS
+# Do not save commands that intentionally begin with a space.
+setopt HIST_IGNORE_SPACE
+# Remove unnecessary whitespace before saving commands.
+setopt HIST_REDUCE_BLANKS
+# Avoid writing duplicate commands to the history file.
+setopt HIST_SAVE_NO_DUPS
+# Load a recalled command for review instead of executing it immediately.
+setopt HIST_VERIFY
+# Append commands as they finish so concurrent shells share history promptly.
+setopt INC_APPEND_HISTORY_TIME
+
+# Move the cursor to the end after completing inside a word.
+setopt ALWAYS_TO_END
+# Allow entering a directory name without typing cd.
+setopt AUTO_CD
+# Keep recently visited directories on the directory stack.
+setopt AUTO_PUSHD
+# Complete from the cursor position instead of only at the end.
+setopt COMPLETE_IN_WORD
+# Allow comments in interactive commands for quick notes and pasted examples.
+setopt INTERACTIVE_COMMENTS
+# Disable the terminal bell because visual feedback is less disruptive.
+setopt NO_BEEP
+# Keep only one copy of each directory in the stack.
+setopt PUSHD_IGNORE_DUPS
+# Change directories without printing the directory stack each time.
+setopt PUSHD_SILENT
+
+# Use familiar Emacs-style line editing shortcuts.
+bindkey -e
+# Move forward by one path-aware word with Option-Right.
+bindkey '^[[1;3C' forward-word
+# Move backward by one path-aware word with Option-Left.
+bindkey '^[[1;3D' backward-word
+# Make the forward-delete key remove the character under the cursor.
+bindkey '^[[3~' delete-char
+# Make Shift-Tab move backward through completion choices.
+bindkey '^[[Z' reverse-menu-complete
+
+# Store completion caches under the XDG cache directory.
+zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/completion-cache"
+# Group completion candidates by their descriptions.
+zstyle ':completion:*' group-name ''
+# Show an interactive selection menu when several completions match.
+zstyle ':completion:*' menu select
+# Reuse cached completion data to reduce repeated startup work.
+zstyle ':completion:*' use-cache true
+# Show descriptive completion groups instead of bare candidates.
+zstyle ':completion:*' verbose true
+# Reuse eza-compatible colors in completion lists when available.
+[[ -n ${LS_COLORS:-} ]] && zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+# Match completion candidates case-insensitively and across common separators.
+zstyle ':completion:*' matcher-list \
+  'm:{a-zA-Z}={A-Za-z}' \
+  'r:|[._-]=* r:|=*' \
+  'l:|=* r:|=*'
+# Display completion group descriptions in yellow.
+zstyle ':completion:*:descriptions' format '%F{yellow}-- %d --%f'
+# Display a clear red message when completion finds nothing.
+zstyle ':completion:*:warnings' format '%F{red}No matches%f'
+
+# Use subdued gray text for autosuggestions so typed text remains prominent.
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+# Suggest from both history and available completions.
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+# Fetch suggestions asynchronously so typing never waits for a result.
+ZSH_AUTOSUGGEST_USE_ASYNC=1
+
+# Locate Homebrew without spawning two slow `brew --prefix` commands on every shell start.
+brew_prefix=${HOMEBREW_PREFIX:-}
+if [[ -z "$brew_prefix" ]]; then
+  [[ -x /opt/homebrew/bin/brew ]] && brew_prefix=/opt/homebrew
+  [[ -z "$brew_prefix" && -x /usr/local/bin/brew ]] && brew_prefix=/usr/local
+fi
+
+# Load the public Antidote plugin list when Antidote is installed.
+antidote_init="$brew_prefix/opt/antidote/share/antidote/antidote.zsh"
+if [[ -r "$antidote_init" ]]; then
+  source "$antidote_init"
+  antidote load "${ZDOTDIR:-$HOME}/.zsh_plugins.txt"
+fi
+
+# Initialize completion after plugins have added their definitions to fpath.
+autoload -Uz compinit
+# Version the completion dump so zsh upgrades cannot reuse incompatible data.
+ZSH_COMPDUMP="$XDG_CACHE_HOME/zsh/zcompdump-$ZSH_VERSION"
+# Trust a current dump, but rebuild it whenever the plugin list changes.
+if [[ -r "$ZSH_COMPDUMP" && "$ZSH_COMPDUMP" -nt "${ZDOTDIR:-$HOME}/.zsh_plugins.txt" ]]; then
+  compinit -C -d "$ZSH_COMPDUMP"
+else
+  compinit -d "$ZSH_COMPDUMP"
+fi
+# Compile the completion dump when needed so later shells load it faster.
+if [[ -s "$ZSH_COMPDUMP" && ( ! -s "$ZSH_COMPDUMP.zwc" || "$ZSH_COMPDUMP" -nt "$ZSH_COMPDUMP.zwc" ) ]]; then
+  zcompile "$ZSH_COMPDUMP"
+fi
+
+# Search backward for history matching the current command prefix.
+bindkey '^[[A' history-substring-search-up
+# Search forward for history matching the current command prefix.
+bindkey '^[[B' history-substring-search-down
+# Support the alternate terminal sequence for matching history backward.
+bindkey '^[OA' history-substring-search-up
+# Support the alternate terminal sequence for matching history forward.
+bindkey '^[OB' history-substring-search-down
+
+# Use fd for fzf file searches because it is fast and respects explicit exclusions.
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+# Use fd to find directories for fzf's directory-changing shortcut.
+export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+# Reuse the file search command for the Ctrl-T file picker.
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+# Keep fzf compact, readable, and easy to navigate repeatedly.
+export FZF_DEFAULT_OPTS='--height=60% --layout=reverse --border --info=inline --cycle'
+# Preview directory trees while choosing where to change directory.
+export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --group-directories-first {}'"
+# Preview text files with line numbers and allow toggling the preview pane.
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:300 {}' --bind 'ctrl-/:change-preview-window(down|hidden|)'"
+# Load fzf widgets only when zsh has an interactive line editor attached to a real terminal.
+if (( $+commands[fzf] )) && [[ -o zle && -t 0 && -t 1 ]]; then
+  source <(fzf --zsh)
+fi
+
+# Activate mise so project-specific runtime versions update when directories change.
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+# Let Atuin own Ctrl-R in real terminals without replacing arrow-key history or enabling AI features.
+if (( $+commands[atuin] )) && [[ -o zle && -t 0 && -t 1 ]]; then
+  eval "$(atuin init zsh --disable-up-arrow --disable-ai)"
+fi
+# Use zoxide as cd for a human terminal while keeping predictable cd behavior for coding agents.
+if (( $+commands[zoxide] )); then
+  if [[ -z ${AI_AGENT:-} && -t 0 && -t 1 ]]; then
+    eval "$(zoxide init zsh --cmd cd)"
+  else
+    eval "$(zoxide init zsh)"
+  fi
+fi
+
+# Move up one directory with a short command.
+alias ..='cd ..'
+# Move up two directories with a short command.
+alias ...='cd ../..'
+# Move up three directories with a short command.
+alias ....='cd ../../..'
+# Clear the terminal quickly.
+alias c='clear'
+# Print files through bat without decorations.
+alias cap='bat -p'
+# Run ShellCheck with a memorable verb.
+alias check='shellcheck'
+# Open the terminal Git interface.
+alias g='gitui'
+# Pull the current branch from its upstream.
+alias gp='git pull'
+# Show Git status without relying on a custom Git alias.
+alias gs='git status'
+# List all files with details, including hidden entries.
+alias la='eza -la'
+# Count lines with a short command.
+alias len='wc -l'
+# Open lazygit from either the shell or an editor terminal.
+alias lg='lazygit'
+# List files with useful details.
+alias ll='eza -l'
+# Restart the current shell so every configuration file reloads cleanly.
+alias src='exec zsh'
+# Display a readable directory tree with folders first.
+alias tree='eza --tree --group-directories-first'
+# Generate a UUID using the macOS system tool.
+alias uuid='uuidgen'
+# Open Neovim with a single key.
+alias v='nvim'
+
+# Replace familiar commands only in a real human terminal so scripts and agents keep standard behavior.
+if [[ -z ${AI_AGENT:-} && -t 0 && -t 1 ]]; then
+  # Use bat for interactive file display while scripts keep the system cat.
+  (( $+commands[bat] )) && alias cat='bat'
+  # Use duf for readable interactive disk summaries while scripts keep the system df.
+  (( $+commands[duf] )) && alias df='duf'
+  # Use ripgrep for fast interactive searches while scripts keep standard grep behavior.
+  (( $+commands[rg] )) && alias grep='rg'
+  # Use eza for readable interactive listings while scripts keep the system ls.
+  (( $+commands[eza] )) && alias ls='eza'
+  # Use concise tldr examples for interactive help while scripts can still call man directly.
+  (( $+commands[tldr] )) && alias man='tldr'
+  # Use procs for readable process inspection while scripts keep the system ps.
+  (( $+commands[procs] )) && alias ps='procs'
+  # Provide an explicitly safe removal command that sends files to Trash.
+  (( $+commands[trash] )) && alias rms='trash'
+
+  # Prefer bottom for system monitoring and fall back to glances when available.
+  if (( $+commands[btm] )); then
+    alias top='btm'
+  elif (( $+commands[glances] )); then
+    alias top='glances'
+  fi
+fi
+
+# Create a directory and enter it while handling missing arguments safely.
+mkcd() {
+  [[ -n ${1:-} ]] || { print -u2 'Usage: mkcd <directory>'; return 2; }
+  mkdir -p -- "$1" && cd -- "$1"
+}
+
+# Download a public project template over verified HTTPS and retain the previous local file as a backup.
+fetch-config() {
+  local name=${1:-}
+  local target=${2:-}
+  local source tmp backup
+
+  [[ -n "$name" ]] || { print -u2 'Usage: fetch-config <editorconfig|gitattributes|lint-staged|prettier> [target]'; return 2; }
+  case "$name" in
+    editorconfig) source=editorconfig; target=${target:-.editorconfig} ;;
+    gitattributes) source=gitattributes; target=${target:-.gitattributes} ;;
+    lint-staged) source=lint-staged.config.cjs; target=${target:-lint-staged.config.cjs} ;;
+    prettier) source=prettier.config.cjs; target=${target:-prettier.config.cjs} ;;
+    *) print -u2 "Unknown template: $name"; return 2 ;;
+  esac
+
+  tmp=$(mktemp "${TMPDIR:-/tmp}/fetch-config.XXXXXX") || return
+  if ! curl --proto '=https' --tlsv1.2 -fsSL \
+    "https://raw.githubusercontent.com/akullpp/settings/master/templates/$source" -o "$tmp"; then
+    rm -f -- "$tmp"
+    return 1
+  fi
+
+  if [[ -e "$target" ]]; then
+    backup="${target}.bak.$(date +%Y%m%d-%H%M%S)"
+    cp -p -- "$target" "$backup" || { rm -f -- "$tmp"; return 1; }
+    print "Backed up $target -> $backup"
+  fi
+
+  mv -- "$tmp" "$target"
+  print "Updated $target"
+}
+
+# Build the two-line contextual prompt when Starship is installed.
+(( $+commands[starship] )) && eval "$(starship init zsh)"
+
+# Load syntax highlighting last so it can wrap widgets registered by every earlier integration.
+syntax_highlighter="$brew_prefix/opt/zsh-syntax-highlighting/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+[[ -r "$syntax_highlighter" ]] && source "$syntax_highlighter"
+
+# Print the startup profile at the end so it includes every initialization step.
+if [[ ${ZSH_PROFILE:-0} == 1 ]]; then
+  zprof
+fi
+
+# Avoid leaking setup-only variables into interactive commands.
+unset brew_prefix antidote_init syntax_highlighter

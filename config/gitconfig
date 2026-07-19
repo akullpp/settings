@@ -1,0 +1,227 @@
+[include]
+    # Load private identity from a file that is never committed to this public repository.
+    path = ~/.gitconfig.local
+
+[advice]
+    # Suppress the long detached-HEAD explanation because the state is already familiar.
+    detachedHead = false
+    # Calculate ahead and behind counts so status shows upstream divergence.
+    statusAheadBehind = true
+    # Keep concise status hints for less common staging operations.
+    statusHints = true
+
+[alias]
+    # Run one Git command across every direct child repository and stop on the first failure.
+    all = "!f() { found=0; for gitdir in ./*/.git; do [ -d \"$gitdir\" ] || continue; found=1; repo=${gitdir%/.git}; printf '\\n\\033[1;36m%s\\033[0m\\n' \"$repo\"; git -C \"$repo\" \"$@\" || return; done; [ \"$found\" -eq 1 ] || echo 'No child Git repositories found.'; }; f"
+    # Amend the latest commit without reopening the message editor.
+    amend = commit --amend --no-edit
+    # Apply the latest stash without removing it.
+    apply = stash apply
+    # Switch back to the previously checked-out branch.
+    back = switch -
+    # Shorten the frequently used diff command.
+    d = diff
+    # Create a fixup commit that an autosquash rebase can place automatically.
+    fixup = commit --fixup
+    # Switch branches using the safer modern command.
+    go = switch
+    # Create and switch to a new branch in one command.
+    goc = switch -c
+    # Show the latest commit and its changed-file summary.
+    last = show --stat --oneline HEAD
+    # Display a compact decorated graph of every branch.
+    ll = log --oneline --decorate --graph --all
+    # Display a readable colored history with references, age, and author.
+    ls = log --graph --pretty=format:'%C(red)%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+    # Switch to the standard main branch.
+    main = switch main
+    # Restore the latest stash and remove it after a successful apply.
+    pop = stash pop
+    # List branches by most recent activity.
+    recent = branch --sort=-committerdate
+    # Shorten the frequently used status command.
+    s = status
+    # Stash unstaged and untracked work while preserving the index.
+    save = stash push --include-untracked --keep-index
+    # Undo the latest commit while keeping its changes staged.
+    undo = reset --soft HEAD~1
+    # Remove paths from the index without changing their working files.
+    unstage = restore --staged
+
+[branch]
+    # Track a matching remote branch automatically when one exists.
+    autosetupmerge = true
+    # Configure newly tracked branches to rebase when pulling.
+    autosetuprebase = always
+    # Show recently active branches first.
+    sort = -committerdate
+
+[color]
+    # Enable color when output supports it and avoid escape codes in redirected output.
+    ui = auto
+
+[column]
+    # Use columns automatically when they improve dense list output.
+    ui = auto
+
+[commit]
+    # Include the staged diff in the editor to make commit review easier.
+    verbose = true
+
+[core]
+    # Convert Windows line endings to LF on commit without rewriting LF checkouts.
+    autocrlf = input
+    # Open Git text editing tasks in Neovim.
+    editor = nvim
+    # Render diffs and logs through delta.
+    pager = delta
+    # Normalize decomposed macOS Unicode filenames for reliable repository matching.
+    precomposeUnicode = true
+    # Cache untracked-file metadata to speed status in large repositories.
+    untrackedCache = true
+    # Warn about trailing whitespace and spaces before tabs.
+    whitespace = trailing-space,space-before-tab
+
+[credential]
+    # Store credentials in the encrypted macOS Keychain.
+    helper = osxkeychain
+
+[credential "https://github.com"]
+    # Clear inherited helpers before asking the authenticated GitHub CLI.
+    helper =
+    # Delegate GitHub HTTPS authentication without publishing any token.
+    helper = "!gh auth git-credential"
+
+[credential "https://gist.github.com"]
+    # Clear inherited helpers before asking the authenticated GitHub CLI.
+    helper =
+    # Delegate Gist HTTPS authentication without publishing any token.
+    helper = "!gh auth git-credential"
+
+[delta]
+    # Make commit and file links clickable in supported terminals.
+    hyperlinks = true
+    # Display old and new line numbers beside diffs.
+    line-numbers = true
+    # Allow n/N navigation between diff sections.
+    navigate = true
+    # Keep diffs vertical because narrow terminal panes are common.
+    side-by-side = false
+    # Highlight whitespace mistakes with high contrast.
+    whitespace-error-style = 22 reverse
+
+[delta "decorations"]
+    # Draw a visible boxed underline around commit headings.
+    commit-decoration-style = bold yellow box ul
+    # Avoid a separate decoration around file headings.
+    file-decoration-style = none
+    # Emphasize filenames with a yellow underline.
+    file-style = bold yellow ul
+
+[diff]
+    # Use histogram matching for clearer code-oriented diffs.
+    algorithm = histogram
+    # Highlight blocks of moved code with Git's default colors.
+    colorMoved = default
+    # Detect both renames and copies when comparing revisions.
+    renames = copies
+    # Summarize submodule commits rather than showing only pointer hashes.
+    submodule = log
+
+[fetch]
+    # Remove remote-tracking references that no longer exist upstream.
+    prune = true
+    # Maintain the commit graph after fetching to speed history queries.
+    writeCommitGraph = true
+
+[format]
+    # Use the same readable one-line style when Git needs a default history format.
+    pretty = %C(red)%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset
+
+[help]
+    # Ask before running the suggested command when a Git command is mistyped.
+    autocorrect = prompt
+
+[init]
+    # Name the first branch main in new repositories.
+    defaultBranch = main
+
+[interactive]
+    # Color interactive staging diffs through delta without paging them.
+    diffFilter = delta --color-only
+
+[log]
+    # Show useful reference names automatically without full ref paths.
+    decorate = auto
+
+[maintenance]
+    # Let Git run lightweight repository maintenance when needed.
+    auto = true
+
+[merge]
+    # Show the shared base in conflicts while keeping markers compact.
+    conflictStyle = zdiff3
+
+[pager]
+    # Use delta when viewing diffs.
+    diff = delta
+    # Use delta when viewing history.
+    log = delta
+    # Use delta when viewing reflog history.
+    reflog = delta
+    # Use delta when viewing commits and objects.
+    show = delta
+
+[protocol]
+    # Use Git protocol version 2 for more efficient remote negotiation.
+    version = 2
+
+[pull]
+    # Rebase local commits when pulling to keep branch history linear.
+    rebase = true
+
+[push]
+    # Create upstream tracking automatically on the first push.
+    autoSetupRemote = true
+    # Push the current branch to a branch with the same name.
+    default = current
+    # Push reachable annotated tags together with commits.
+    followTags = true
+
+[rebase]
+    # Place fixup and squash commits automatically during interactive rebases.
+    autosquash = true
+    # Stash dirty work before rebasing and restore it afterward.
+    autostash = true
+    # Warn when an interactive rebase plan drops a commit unexpectedly.
+    missingCommitsCheck = warn
+    # Reschedule failed exec commands after a rebase continues.
+    rescheduleFailedExec = true
+    # Move other local branches that point into rewritten history.
+    updateRefs = true
+
+[rerere]
+    # Stage previously learned conflict resolutions automatically.
+    autoUpdate = true
+    # Remember conflict resolutions so repeated rebases require less manual work.
+    enabled = true
+
+[safe]
+    # Refuse implicit discovery of bare repositories to reduce repository-injection risk.
+    bareRepository = explicit
+
+[stash]
+    # Include the patch when inspecting a stash.
+    showPatch = true
+
+[status]
+    # Always show branch and upstream information.
+    branch = true
+    # Show whether the repository has stashed work.
+    showStash = true
+    # List every untracked file instead of collapsing directories.
+    showUntrackedFiles = all
+
+[tag]
+    # Sort version-like tags numerically rather than alphabetically.
+    sort = version:refname

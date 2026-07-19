@@ -1,0 +1,2 @@
+# Normalize every detected text file to LF so clones behave consistently across operating systems.
+* text=auto eol=lf
