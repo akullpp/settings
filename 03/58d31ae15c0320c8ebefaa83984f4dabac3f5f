@@ -1,0 +1,28 @@
+README.md
+  s_204f9c73b68908::t_7c16c059bad184 21,25,69-71
+  s_204f9c73b68908::t_e1a0552cb9fc34 72
+setup
+  s_204f9c73b68908::t_7c16c059bad184 6,11,17,26-29,166-168
+tests/setup-skip-vscode.sh
+  s_204f9c73b68908::t_de85fcf3deb8a8 1-12
+Brewfile
+  s_204f9c73b68908::t_de85fcf3deb8a8 1-2,5-8,31-32,35-38,45-46,49-54,57-60,65-66,73-74,82-83,86-87,96-103,108-117,120-123,126-127,134-141,148-149
+config/zshrc
+  s_204f9c73b68908::t_7c16c059bad184 277-280,294
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "0358d31ae15c0320c8ebefaa83984f4dabac3f5f",
+  "prompts": {},
+  "sessions": {
+    "s_204f9c73b68908": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f7deb-f248-7660-b55f-50de0ebe5dab",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Andreas Kull <akullpp@gmail.com>"
+    }
+  }
+}
