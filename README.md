@@ -18,10 +18,11 @@ MacTeX changes the shell path through `/etc/paths.d`; restart the terminal and V
 ## Installer
 
 ```text
-./setup [--dry] [--target DIR] [--help]
+./setup [--dry] [--skip-vscode] [--target DIR] [--help]
 ```
 
 - `--dry` prints every proposed backup and link without changing files.
+- `--skip-vscode` leaves existing VS Code settings and keybindings untouched.
 - `--target DIR` treats another directory as the home directory, which is useful for testing.
 - Existing files are moved to collision-safe timestamped backups.
 - Repeated runs leave correct links unchanged.
@@ -39,7 +40,6 @@ The repository uses visible names even when an application requires a hidden des
 | [`config/zshrc`](config/zshrc) | `~/.zshrc` | Interactive shell behavior and tool integrations |
 | [`config/zsh-plugins.txt`](config/zsh-plugins.txt) | `~/.zsh_plugins.txt` | Antidote plugin list |
 | [`config/gitconfig`](config/gitconfig) | `~/.gitconfig` | Public Git behavior without identity |
-| [`config/atuin.toml`](config/atuin.toml) | `~/.config/atuin/config.toml` | Searchable shell history |
 | [`config/mise.toml`](config/mise.toml) | `~/.config/mise/config.toml` | Go, Java, Node.js, and Python versions |
 | [`config/starship.toml`](config/starship.toml) | `~/.config/starship.toml` | Shell prompt |
 | [`config/vscode/settings.jsonc`](config/vscode/settings.jsonc) | `~/Library/Application Support/Code/User/settings.json` | VS Code settings |
@@ -65,6 +65,10 @@ chmod 600 ~/.gitconfig.local
 ```
 
 GitHub authentication remains in the macOS Keychain and GitHub CLI credential helper; no credential value is stored in the public configuration.
+
+## Private shell helpers
+
+The interactive shell loads `~/.zshrc.local` when it exists. Keep machine-specific aliases, internal endpoints, and operational helpers there so they remain private while the public shell configuration stays reproducible.
 
 ## Project templates
 

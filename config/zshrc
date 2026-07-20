@@ -167,10 +167,6 @@ fi
 
 # Activate mise so project-specific runtime versions update when directories change.
 (( $+commands[mise] )) && eval "$(mise activate zsh)"
-# Let Atuin own Ctrl-R in real terminals without replacing arrow-key history or enabling AI features.
-if (( $+commands[atuin] )) && [[ -o zle && -t 0 && -t 1 ]]; then
-  eval "$(atuin init zsh --disable-up-arrow --disable-ai)"
-fi
 # Use zoxide as cd for a human terminal while keeping predictable cd behavior for coding agents.
 if (( $+commands[zoxide] )); then
   if [[ -z ${AI_AGENT:-} && -t 0 && -t 1 ]]; then
@@ -278,6 +274,10 @@ fetch-config() {
   print "Updated $target"
 }
 
+# Load private machine-specific helpers without publishing them in this repository.
+local_zshrc="${ZDOTDIR:-$HOME}/.zshrc.local"
+[[ -r "$local_zshrc" ]] && source "$local_zshrc"
+
 # Build the two-line contextual prompt when Starship is installed.
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 
@@ -291,4 +291,4 @@ if [[ ${ZSH_PROFILE:-0} == 1 ]]; then
 fi
 
 # Avoid leaking setup-only variables into interactive commands.
-unset brew_prefix antidote_init syntax_highlighter
+unset brew_prefix antidote_init local_zshrc syntax_highlighter

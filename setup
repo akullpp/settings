@@ -3,22 +3,28 @@ set -euo pipefail
 
 usage() {
   printf '%s\n' \
-    'Usage: ./setup [--dry] [--target DIR] [--help]' \
+    'Usage: ./setup [--dry] [--skip-vscode] [--target DIR] [--help]' \
     '' \
     'Link the readable configuration sources into a home directory.' \
     '' \
     '  --dry         Show changes without writing anything.' \
+    '  --skip-vscode Leave existing VS Code settings and keybindings untouched.' \
     '  --target DIR  Use DIR instead of the current home directory.' \
     '  --help        Show this help.'
 }
 
 dry_run=false
+skip_vscode=false
 target_root=${HOME}
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry)
       dry_run=true
+      shift
+      ;;
+    --skip-vscode)
+      skip_vscode=true
       shift
       ;;
     --target)
@@ -139,7 +145,6 @@ sources=(
   "config/zshrc"
   "config/zsh-plugins.txt"
   "config/gitconfig"
-  "config/atuin.toml"
   "config/mise.toml"
   "config/starship.toml"
   "config/vscode/settings.jsonc"
@@ -151,7 +156,6 @@ targets=(
   ".zshrc"
   ".zsh_plugins.txt"
   ".gitconfig"
-  ".config/atuin/config.toml"
   ".config/mise/config.toml"
   ".config/starship.toml"
   "Library/Application Support/Code/User/settings.json"
@@ -159,6 +163,9 @@ targets=(
 )
 
 for index in "${!sources[@]}"; do
+  if [[ $skip_vscode == true && ${sources[$index]} == config/vscode/* ]]; then
+    continue
+  fi
   link_file "$script_dir/${sources[$index]}" "$target_root/${targets[$index]}"
 done
 
