@@ -48,8 +48,6 @@ brew "mosquitto"
 brew "neovim"
 # Install isolated Python command-line applications without mixing project environments. GitHub: https://github.com/pypa/pipx
 brew "pipx"
-# Render PlantUML diagrams locally. GitHub: https://github.com/plantuml/plantuml
-brew "plantuml"
 # Inspect and render PDF files from scripts and the terminal. GitHub: https://poppler.freedesktop.org/
 brew "poppler"
 # Display processes in a readable, searchable terminal table. GitHub: https://github.com/dalance/procs
@@ -60,6 +58,8 @@ brew "pwgen"
 brew "ripgrep"
 # Detect correctness and portability problems in shell scripts. GitHub: https://github.com/koalaman/shellcheck
 brew "shellcheck"
+# Send release and deployment events to Sentry from the terminal. https://docs.sentry.io/cli/
+brew "sentry-cli"
 # Format shell scripts consistently before review or publication. GitHub: https://github.com/mvdan/sh
 brew "shfmt"
 # Inspect and copy container images without requiring a running Docker daemon. GitHub: https://github.com/containers/skopeo
