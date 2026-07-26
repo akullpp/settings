@@ -28,6 +28,8 @@ brew "gh"
 brew "git-delta"
 # Provide a keyboard-driven terminal interface for common Git operations. GitHub: https://github.com/gitui-org/gitui
 brew "gitui"
+# Manage Kubernetes application packages and releases. GitHub: https://github.com/helm/helm
+brew "helm"
 # Benchmark command performance when checking shell and tool optimizations. GitHub: https://github.com/sharkdp/hyperfine
 brew "hyperfine"
 # Send readable HTTP requests while debugging APIs. GitHub: https://github.com/httpie/cli
@@ -99,6 +101,8 @@ cask "codex"
 cask "chromium"
 # Manage relational databases through the existing graphical client. GitHub: https://dbeaver.io/
 cask "dbeaver-community"
+# Design and inspect collaborative product interfaces. GitHub: https://www.figma.com/
+cask "figma"
 # Control per-application volume, equalization, and audio routing. GitHub: https://github.com/ronitsingh10/FineTune
 cask "finetune"
 # Keep Firefox available for browser compatibility testing. GitHub: https://www.mozilla.org/firefox/
@@ -115,14 +119,10 @@ cask "keepassxc"
 cask "lark"
 # Track product and engineering work in the desktop client. GitHub: https://linear.app/
 cask "linear"
-# Keep Edge available for browser compatibility and production smoke testing. GitHub: https://www.microsoft.com/edge
-cask "microsoft-edge"
 # Provide the existing VPN client for private network access.
 cask "nordvpn"
 # Evaluate calculations and notes in the existing desktop calculator. GitHub: https://numi.app/
 cask "numi"
-# Synchronize Microsoft cloud files through the existing account. GitHub: https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage
-cask "onedrive"
 # Run local containers and Linux machines with low macOS overhead.
 cask "orbstack"
 # Edit images through a lightweight Paint-style desktop application. GitHub: https://www.pinta-project.com/
@@ -131,6 +131,8 @@ cask "pinta"
 cask "qspace-pro"
 # Launch applications and automations from a keyboard-first command palette.
 cask "raycast"
+# Switch directly between applications with Command-key shortcuts. GitHub: https://lowtechguys.com/rcmd/
+cask "rcmd"
 # Manage window layouts with predictable keyboard shortcuts. GitHub: https://github.com/rxhanson/Rectangle
 cask "rectangle"
 # Start AWS Systems Manager sessions for private infrastructure access.

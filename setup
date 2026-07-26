@@ -131,6 +131,7 @@ if [[ $dry_run == false ]]; then
 elif [[ -d "$target_root" ]]; then
   target_root=$(CDPATH='' cd -- "$target_root" && pwd -P)
 fi
+home_root=$(CDPATH='' cd -- "$HOME" && pwd -P)
 
 migrate_git_identity "$target_root/.gitconfig" "$target_root/.gitconfig.local"
 
@@ -156,7 +157,7 @@ for index in "${!sources[@]}"; do
   link_file "$script_dir/${sources[$index]}" "$target_root/${targets[$index]}"
 done
 
-if [[ "$target_root" == "$HOME" ]]; then
+if [[ "$target_root" == "$home_root" ]]; then
   if [[ $dry_run == false ]] && ! command -v duti >/dev/null 2>&1; then
     printf 'setup: duti is required; run brew bundle --file Brewfile first\n' >&2
     exit 1
@@ -166,12 +167,14 @@ if [[ "$target_root" == "$HOME" ]]; then
     public.plain-text public.source-code public.script
     .txt .md .markdown .json .yaml .yml .xml
     .sh .zsh .py .js .ts .java .c .h .cpp .hpp
-    .rb .php .swift .html .css
+    .rb .php .swift .css
   )
 
   for type in "${zed_types[@]}"; do
     run duti -s dev.zed.Zed "$type" all
   done
+
+  run duti -s app.zen-browser.zen public.html all
 fi
 
 printf 'Configuration links are ready.\n'
