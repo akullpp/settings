@@ -3,28 +3,22 @@ set -euo pipefail
 
 usage() {
   printf '%s\n' \
-    'Usage: ./setup [--dry] [--skip-vscode] [--target DIR] [--help]' \
+    'Usage: ./setup [--dry] [--target DIR] [--help]' \
     '' \
     'Link the readable configuration sources into a home directory.' \
     '' \
-    '  --dry         Show changes without writing anything.' \
-    '  --skip-vscode Leave existing VS Code settings and keybindings untouched.' \
-    '  --target DIR  Use DIR instead of the current home directory.' \
-    '  --help        Show this help.'
+    '  --dry        Show changes without writing anything.' \
+    '  --target DIR Use DIR instead of the current home directory.' \
+    '  --help       Show this help.'
 }
 
 dry_run=false
-skip_vscode=false
 target_root=${HOME}
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry)
       dry_run=true
-      shift
-      ;;
-    --skip-vscode)
-      skip_vscode=true
       shift
       ;;
     --target)
@@ -147,8 +141,6 @@ sources=(
   "config/gitconfig"
   "config/mise.toml"
   "config/starship.toml"
-  "config/vscode/settings.jsonc"
-  "config/vscode/keybindings.jsonc"
 )
 
 targets=(
@@ -158,15 +150,28 @@ targets=(
   ".gitconfig"
   ".config/mise/config.toml"
   ".config/starship.toml"
-  "Library/Application Support/Code/User/settings.json"
-  "Library/Application Support/Code/User/keybindings.json"
 )
 
 for index in "${!sources[@]}"; do
-  if [[ $skip_vscode == true && ${sources[$index]} == config/vscode/* ]]; then
-    continue
-  fi
   link_file "$script_dir/${sources[$index]}" "$target_root/${targets[$index]}"
 done
+
+if [[ "$target_root" == "$HOME" ]]; then
+  if [[ $dry_run == false ]] && ! command -v duti >/dev/null 2>&1; then
+    printf 'setup: duti is required; run brew bundle --file Brewfile first\n' >&2
+    exit 1
+  fi
+
+  zed_types=(
+    public.plain-text public.source-code public.script
+    .txt .md .markdown .json .yaml .yml .xml
+    .sh .zsh .py .js .ts .java .c .h .cpp .hpp
+    .rb .php .swift .html .css
+  )
+
+  for type in "${zed_types[@]}"; do
+    run duti -s dev.zed.Zed "$type" all
+  done
+fi
 
 printf 'Configuration links are ready.\n'

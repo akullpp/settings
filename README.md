@@ -7,28 +7,27 @@ Personal identity, credentials, tokens, absolute home paths, and Neovim configur
 ## Bootstrap a new laptop
 
 1. Install [Homebrew](https://brew.sh/) with its official installer.
-2. From this repository, run `brew bundle --file Brewfile`. Homebrew installs applications and command-line tools; its `vscode` entries install editor integrations, not language runtimes.
-3. Run `./setup` to link the public configuration into the paths expected by each application.
+2. From this repository, run `brew bundle --file Brewfile`. Homebrew installs applications and command-line tools.
+3. Run `./setup` to link the public configuration and make Zed the default for code and text files.
 4. Open a new login shell and run `mise install` to install Go, Java, Node.js, and Python from [config/mise.toml](config/mise.toml).
 
 The Brewfile installs `mise` itself. mise owns the language runtimes, so the Brewfile intentionally does not install separate Homebrew copies of Go, Java, Node.js, or Python.
 
-MacTeX changes the shell path through `/etc/paths.d`; restart the terminal and VS Code after the first installation so LaTeX Workshop can find `latexmk`, `xelatex`, and `latexindent`.
+MacTeX changes the shell path through `/etc/paths.d`; restart the terminal after the first installation.
 
 ## Installer
 
 ```text
-./setup [--dry] [--skip-vscode] [--target DIR] [--help]
+./setup [--dry] [--target DIR] [--help]
 ```
 
 - `--dry` prints every proposed backup and link without changing files.
-- `--skip-vscode` leaves existing VS Code settings and keybindings untouched.
 - `--target DIR` treats another directory as the home directory, which is useful for testing.
 - Existing files are moved to collision-safe timestamped backups.
 - Repeated runs leave correct links unchanged.
 - Package installation remains separate and explicit through `brew bundle`.
 
-The installer uses relative links to individual files. It never replaces an entire configuration directory, so unrelated settings remain untouched.
+The installer uses relative links to individual files. It never replaces an entire configuration directory, so unrelated settings remain untouched. When targeting the real home directory it also uses `duti` to make Zed the macOS handler for common code and text formats.
 
 ## Read or install files manually
 
@@ -42,8 +41,6 @@ The repository uses visible names even when an application requires a hidden des
 | [`config/gitconfig`](config/gitconfig) | `~/.gitconfig` | Public Git behavior without identity |
 | [`config/mise.toml`](config/mise.toml) | `~/.config/mise/config.toml` | Go, Java, Node.js, and Python versions |
 | [`config/starship.toml`](config/starship.toml) | `~/.config/starship.toml` | Shell prompt |
-| [`config/vscode/settings.jsonc`](config/vscode/settings.jsonc) | `~/Library/Application Support/Code/User/settings.json` | VS Code settings |
-| [`config/vscode/keybindings.jsonc`](config/vscode/keybindings.jsonc) | `~/Library/Application Support/Code/User/keybindings.json` | VS Code shortcuts |
 
 To copy a file instead of linking it, use the table directly. For example:
 
@@ -93,7 +90,7 @@ fetch-config prettier
 - Neovim configuration is maintained separately.
 - Git name, email, credentials, and tokens remain local.
 - Prezto, WezTerm, and the old standalone shell helpers are no longer active.
-- The VS Code profile is a lean secondary-editor setup rather than the previous extension collection.
+- Zed settings and local themes remain in `~/.config/zed`.
 
 ## License
 

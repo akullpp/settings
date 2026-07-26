@@ -11,16 +11,16 @@ mkdir -p "$XDG_CACHE_HOME/zsh" "$XDG_STATE_HOME/zsh"
 
 # Let bat exit immediately when output fits on one screen.
 export BAT_PAGER="less -FRX"
-# Use Neovim for programs that open an editor.
-export EDITOR="nvim"
+# Use Zed for programs that open an editor and wait for editing to finish.
+export EDITOR="zed --wait"
 # Make less handle short output, colors, and interrupted pipes cleanly.
 export LESS="-FRX"
 # Render manual pages through bat for readable syntax and paging.
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 # Use less as the general-purpose pager.
 export PAGER="less"
-# Use Neovim when a program specifically requests a visual editor.
-export VISUAL="nvim"
+# Use Zed when a program specifically requests a visual editor.
+export VISUAL="zed --wait"
 
 # Treat path punctuation as word boundaries so Option-Arrow moves through path components.
 WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
@@ -210,6 +210,8 @@ alias tree='eza --tree --group-directories-first'
 alias uuid='uuidgen'
 # Open Neovim with a single key.
 alias v='nvim'
+# Open Zed with a single key.
+alias z='zed'
 
 # Replace familiar commands only in a real human terminal so scripts and agents keep standard behavior.
 if [[ -z ${AI_AGENT:-} && -t 0 && -t 1 ]]; then

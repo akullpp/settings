@@ -71,8 +71,8 @@
 [core]
     # Convert Windows line endings to LF on commit without rewriting LF checkouts.
     autocrlf = input
-    # Open Git text editing tasks in Neovim.
-    editor = nvim
+    # Open Git text editing tasks in Zed and wait for the file to close.
+    editor = zed --wait
     # Render diffs and logs through delta.
     pager = delta
     # Normalize decomposed macOS Unicode filenames for reliable repository matching.

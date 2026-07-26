@@ -14,6 +14,8 @@ brew "bottom"
 brew "duf"
 # Find large files and directories through a fast visual disk-usage tree. GitHub: https://github.com/bootandy/dust
 brew "dust"
+# Set default macOS applications for code and text files. GitHub: https://github.com/moretension/duti
+brew "duti"
 # Replace basic directory listings with readable icons, colors, and Git metadata. GitHub: https://github.com/eza-community/eza
 brew "eza"
 # Find files quickly for shell commands and fzf pickers. GitHub: https://github.com/sharkdp/fd
@@ -141,44 +143,11 @@ cask "steam"
 cask "tailscale-app"
 # Read and annotate PDF documents with the current desktop tool.
 cask "updf"
-# Provide the secondary graphical editor and its reproducible extension profile. GitHub: https://github.com/microsoft/vscode
-cask "visual-studio-code"
+# Provide the default graphical editor for code and text. GitHub: https://github.com/zed-industries/zed
+cask "zed"
 # Provide the current privacy-focused browser. GitHub: https://github.com/zen-browser/desktop
 cask "zen"
 # Use the existing encrypted messaging desktop client. GitHub: https://www.whatsapp.com/
 cask "whatsapp"
 # Install complete TeX Live command-line tooling without the additional MacTeX GUI applications.
 cask "mactex-no-gui"
-
-# Format and lint Python with Ruff while using the mise-managed Python runtime. GitHub: https://github.com/astral-sh/ruff-vscode
-vscode "charliermarsh.ruff"
-# Add Python editing, debugging, and environment discovery without installing Python itself. GitHub: https://github.com/microsoft/vscode-python
-vscode "ms-python.python"
-# Add fast Python type analysis and completion for the mise-managed runtime. GitHub: https://github.com/microsoft/pylance-release
-vscode "ms-python.vscode-pylance"
-# Add notebook execution and inspection using kernels from the configured Python environments. GitHub: https://github.com/microsoft/vscode-jupyter
-vscode "ms-toolsai.jupyter"
-# Show and fix ESLint diagnostics for JavaScript and TypeScript projects. GitHub: https://github.com/microsoft/vscode-eslint
-vscode "dbaeumer.vscode-eslint"
-# Format supported web and data files consistently with project Prettier rules. GitHub: https://github.com/prettier/prettier-vscode
-vscode "esbenp.prettier-vscode"
-# Complete Tailwind classes and validate utility usage in web projects. GitHub: https://github.com/tailwindlabs/tailwindcss-intellisense
-vscode "bradlc.vscode-tailwindcss"
-# Add Go language-server, testing, and debugging support for mise-managed Go. GitHub: https://github.com/golang/vscode-go
-vscode "golang.go"
-# Add the official Java language, project, test, and debugging tools for mise-managed Java. GitHub: https://github.com/microsoft/vscode-java-pack
-vscode "vscjava.vscode-java-pack"
-# Build, preview, navigate, and format LaTeX documents through the MacTeX toolchain. GitHub: https://github.com/James-Yu/LaTeX-Workshop
-vscode "James-Yu.latex-workshop"
-# Apply shared EditorConfig rules inside VS Code. GitHub: https://github.com/editorconfig/editorconfig-vscode
-vscode "EditorConfig.EditorConfig"
-# Report Markdown style problems while documentation is edited. GitHub: https://github.com/DavidAnson/vscode-markdownlint
-vscode "DavidAnson.vscode-markdownlint"
-# Catch spelling mistakes in source, comments, and documentation. GitHub: https://github.com/streetsidesoftware/vscode-spell-checker
-vscode "streetsidesoftware.code-spell-checker"
-# Display diagnostics next to the affected code so failures are not missed. GitHub: https://github.com/usernamehw/vscode-error-lens
-vscode "usernamehw.errorlens"
-# Use recognizable file and folder icons throughout the Explorer. GitHub: https://github.com/PKief/vscode-material-icon-theme
-vscode "PKief.material-icon-theme"
-# Install the established Sonokai color theme used by the tracked settings. GitHub: https://github.com/sainnhe/sonokai
-vscode "sainnhe.sonokai"
