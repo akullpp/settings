@@ -7,3 +7,5 @@ java = "temurin-25"
 node = "lts"
 # Install the current Python release because projects can pin older versions locally when needed.
 python = "latest"
+# Install the Vercel deployment CLI independently of the active Node.js version.
+vercel = "latest"

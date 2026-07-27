@@ -50,8 +50,6 @@ brew "mise"
 brew "mosquitto"
 # Provide the primary terminal editor while its personal configuration remains outside this repository. GitHub: https://github.com/neovim/neovim
 brew "neovim"
-# Install isolated Python command-line applications without mixing project environments. GitHub: https://github.com/pypa/pipx
-brew "pipx"
 # Inspect and render PDF files from scripts and the terminal. GitHub: https://poppler.freedesktop.org/
 brew "poppler"
 # Display processes in a readable, searchable terminal table. GitHub: https://github.com/dalance/procs
@@ -97,8 +95,6 @@ cask "claude"
 cask "claude-code"
 # Install the Codex development agent used for repository work. GitHub: https://github.com/openai/codex
 cask "codex"
-# Keep Chromium available for browser compatibility testing. GitHub: https://www.chromium.org/
-cask "chromium"
 # Manage relational databases through the existing graphical client. GitHub: https://dbeaver.io/
 cask "dbeaver-community"
 # Design and inspect collaborative product interfaces. GitHub: https://www.figma.com/

@@ -9,7 +9,7 @@ Personal identity, credentials, tokens, absolute home paths, and Neovim configur
 1. Install [Homebrew](https://brew.sh/) with its official installer.
 2. From this repository, run `brew bundle --file Brewfile`. Homebrew installs applications and command-line tools.
 3. Run `./setup` to link the public configuration, make Zed the default for code and text files, and keep Zen as the web browser.
-4. Open a new login shell and run `mise install` to install Go, Java, Node.js, and Python from [config/mise.toml](config/mise.toml).
+4. Open a new login shell and run `mise install` to install Go, Java, Node.js, Python, and the Vercel CLI from [config/mise.toml](config/mise.toml).
 
 The Brewfile installs `mise` itself. mise owns the language runtimes, so the Brewfile intentionally does not install separate Homebrew copies of Go, Java, Node.js, or Python.
 
@@ -39,7 +39,7 @@ The repository uses visible names even when an application requires a hidden des
 | [`config/zshrc`](config/zshrc) | `~/.zshrc` | Interactive shell behavior and tool integrations |
 | [`config/zsh-plugins.txt`](config/zsh-plugins.txt) | `~/.zsh_plugins.txt` | Antidote plugin list |
 | [`config/gitconfig`](config/gitconfig) | `~/.gitconfig` | Public Git behavior without identity |
-| [`config/mise.toml`](config/mise.toml) | `~/.config/mise/config.toml` | Go, Java, Node.js, and Python versions |
+| [`config/mise.toml`](config/mise.toml) | `~/.config/mise/config.toml` | Go, Java, Node.js, Python, and Vercel CLI versions |
 | [`config/starship.toml`](config/starship.toml) | `~/.config/starship.toml` | Shell prompt |
 
 To copy a file instead of linking it, use the table directly. For example:
