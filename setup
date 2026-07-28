@@ -39,7 +39,6 @@ while [[ $# -gt 0 ]]; do
 done
 
 script_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
-timestamp=$(date +%Y%m%d-%H%M%S)
 
 run() {
   if [[ $dry_run == true ]]; then
@@ -58,20 +57,6 @@ relative_source() {
   /usr/bin/perl -MFile::Spec -e 'print File::Spec->abs2rel($ARGV[0], $ARGV[1])' "$source" "$target_dir"
 }
 
-backup_target() {
-  local target=$1
-  local backup="${target}.bak.${timestamp}"
-  local suffix=1
-
-  while [[ -e "$backup" || -L "$backup" ]]; do
-    backup="${target}.bak.${timestamp}.${suffix}"
-    suffix=$((suffix + 1))
-  done
-
-  printf 'Backing up %s -> %s\n' "$target" "$backup"
-  run mv -- "$target" "$backup"
-}
-
 link_file() {
   local source=$1
   local target=$2
@@ -88,38 +73,78 @@ link_file() {
     fi
   fi
 
-  if [[ -e "$target" || -L "$target" ]]; then
-    backup_target "$target"
-  fi
-
   run mkdir -p -- "$target_dir"
   printf 'Linking %s -> %s\n' "$target" "$relative"
-  run ln -s -- "$relative" "$target"
+  run ln -sh -- "$relative" "$target"
 }
 
-migrate_git_identity() {
-  local existing=$1
-  local private=$2
-  local name email
+merge_preferences() {
+  local source=$1
+  local target=$2
+  local temporary
 
-  [[ -e "$existing" || -L "$existing" ]] || return 0
-  [[ -e "$private" ]] && { printf 'Keeping private Git identity: %s\n' "$private"; return; }
-  command -v git >/dev/null 2>&1 || return 0
-
-  name=$(git config --file "$existing" --get user.name 2>/dev/null || true)
-  email=$(git config --file "$existing" --get user.email 2>/dev/null || true)
-  [[ -n "$name" || -n "$email" ]] || return 0
-
-  printf 'Migrating private Git identity to %s\n' "$private"
   if [[ $dry_run == true ]]; then
-    printf 'DRY create private Git identity with mode 0600 (values hidden)\n'
+    printf 'DRY merge %q into %q\n' "$source" "$target"
     return
   fi
 
-  umask 077
-  [[ -n "$name" ]] && git config --file "$private" user.name "$name"
-  [[ -n "$email" ]] && git config --file "$private" user.email "$email"
-  chmod 600 "$private"
+  temporary="${target}.tmp.$$"
+  awk -F= '
+    NR == FNR {
+      values[$1] = $0
+      order[++count] = $1
+      next
+    }
+    {
+      key = $0
+      sub(/=.*/, "", key)
+      if (key in values) {
+        print values[key]
+        seen[key] = 1
+      } else {
+        print
+      }
+    }
+    END {
+      for (i = 1; i <= count; i++) {
+        key = order[i]
+        if (!(key in seen)) {
+          print values[key]
+        }
+      }
+    }
+  ' "$source" "$target" > "$temporary"
+
+  if cmp -s -- "$target" "$temporary"; then
+    rm -- "$temporary"
+    printf 'Preferences already applied: %s\n' "$target"
+    return
+  fi
+
+  mv -- "$temporary" "$target"
+  printf 'Applied preferences: %s\n' "$target"
+}
+
+link_zen_preferences() {
+  local source=$1
+  local zen_root="$target_root/Library/Application Support/zen"
+  local profiles_ini="$zen_root/profiles.ini"
+  local profile
+
+  profile=$(awk -F= '
+    $1 == "Default" && $2 ~ /^Profiles\// {
+      print $2
+      found = 1
+      exit
+    }
+    END {
+      if (!found) {
+        exit 1
+      }
+    }
+  ' "$profiles_ini")
+
+  link_file "$source" "$zen_root/$profile/user.js"
 }
 
 if [[ ! -d "$target_root" ]]; then
@@ -133,36 +158,42 @@ elif [[ -d "$target_root" ]]; then
 fi
 home_root=$(CDPATH='' cd -- "$HOME" && pwd -P)
 
-migrate_git_identity "$target_root/.gitconfig" "$target_root/.gitconfig.local"
-
 sources=(
+  "config/bat/config"
+  "config/ghostty/config"
   "config/zprofile"
   "config/zshrc"
   "config/zsh-plugins.txt"
   "config/gitconfig"
+  "config/lazygit/config.yml"
   "config/mise.toml"
   "config/starship.toml"
+  "config/zed/settings.json"
 )
 
 targets=(
+  ".config/bat/config"
+  "Library/Application Support/com.mitchellh.ghostty/config.ghostty"
   ".zprofile"
   ".zshrc"
   ".zsh_plugins.txt"
   ".gitconfig"
+  ".config/lazygit/config.yml"
   ".config/mise/config.toml"
   ".config/starship.toml"
+  ".config/zed/settings.json"
 )
 
 for index in "${!sources[@]}"; do
   link_file "$script_dir/${sources[$index]}" "$target_root/${targets[$index]}"
 done
 
-if [[ "$target_root" == "$home_root" ]]; then
-  if [[ $dry_run == false ]] && ! command -v duti >/dev/null 2>&1; then
-    printf 'setup: duti is required; run brew bundle --file Brewfile first\n' >&2
-    exit 1
-  fi
+link_zen_preferences "$script_dir/config/zen/user.js"
+merge_preferences \
+  "$script_dir/config/dbeaver/fonts.prefs" \
+  "$target_root/Library/DBeaverData/workspace6/.metadata/.plugins/org.eclipse.core.runtime/.settings/org.eclipse.ui.workbench.prefs"
 
+if [[ "$target_root" == "$home_root" ]]; then
   zed_types=(
     public.plain-text public.source-code public.script
     .txt .md .markdown .json .yaml .yml .xml

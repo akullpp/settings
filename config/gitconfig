@@ -107,6 +107,8 @@
     navigate = true
     # Keep diffs vertical because narrow terminal panes are common.
     side-by-side = false
+    # Reuse the terminal's Monokai Pro ANSI palette for syntax highlighting.
+    syntax-theme = ansi
     # Highlight whitespace mistakes with high contrast.
     whitespace-error-style = 22 reverse
 

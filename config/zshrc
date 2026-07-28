@@ -110,19 +110,9 @@ ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 # Fetch suggestions asynchronously so typing never waits for a result.
 ZSH_AUTOSUGGEST_USE_ASYNC=1
 
-# Locate Homebrew without spawning two slow `brew --prefix` commands on every shell start.
-brew_prefix=${HOMEBREW_PREFIX:-}
-if [[ -z "$brew_prefix" ]]; then
-  [[ -x /opt/homebrew/bin/brew ]] && brew_prefix=/opt/homebrew
-  [[ -z "$brew_prefix" && -x /usr/local/bin/brew ]] && brew_prefix=/usr/local
-fi
-
-# Load the public Antidote plugin list when Antidote is installed.
-antidote_init="$brew_prefix/opt/antidote/share/antidote/antidote.zsh"
-if [[ -r "$antidote_init" ]]; then
-  source "$antidote_init"
-  antidote load "${ZDOTDIR:-$HOME}/.zsh_plugins.txt"
-fi
+# Load the public Antidote plugin list.
+source "$HOMEBREW_PREFIX/opt/antidote/share/antidote/antidote.zsh"
+antidote load "${ZDOTDIR:-$HOME}/.zsh_plugins.txt"
 
 # Initialize completion after plugins have added their definitions to fpath.
 autoload -Uz compinit
@@ -188,8 +178,6 @@ alias c='clear'
 alias cap='bat -p'
 # Run ShellCheck with a memorable verb.
 alias check='shellcheck'
-# Open the terminal Git interface.
-alias g='gitui'
 # Pull the current branch from its upstream.
 alias gp='git pull'
 # Show Git status without relying on a custom Git alias.
@@ -280,12 +268,11 @@ fetch-config() {
 local_zshrc="${ZDOTDIR:-$HOME}/.zshrc.local"
 [[ -r "$local_zshrc" ]] && source "$local_zshrc"
 
-# Build the two-line contextual prompt when Starship is installed.
-(( $+commands[starship] )) && eval "$(starship init zsh)"
+# Build the two-line contextual prompt.
+eval "$(starship init zsh)"
 
 # Load syntax highlighting last so it can wrap widgets registered by every earlier integration.
-syntax_highlighter="$brew_prefix/opt/zsh-syntax-highlighting/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-[[ -r "$syntax_highlighter" ]] && source "$syntax_highlighter"
+source "$HOMEBREW_PREFIX/opt/zsh-syntax-highlighting/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 # Print the startup profile at the end so it includes every initialization step.
 if [[ ${ZSH_PROFILE:-0} == 1 ]]; then
@@ -293,4 +280,4 @@ if [[ ${ZSH_PROFILE:-0} == 1 ]]; then
 fi
 
 # Avoid leaking setup-only variables into interactive commands.
-unset brew_prefix antidote_init local_zshrc syntax_highlighter
+unset local_zshrc

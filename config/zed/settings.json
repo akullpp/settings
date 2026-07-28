@@ -1,0 +1,110 @@
+{
+  "tabs": {
+    "file_icons": false,
+    "git_status": true
+  },
+  "tab_bar": {
+    "show_pinned_tabs_in_separate_row": false,
+    "show_tab_bar_buttons": true,
+    "show_nav_history_buttons": true,
+    "show": true
+  },
+  "title_bar": {
+    "show_user_menu": true,
+    "show_onboarding_banner": true,
+    "show_sign_in": true,
+    "show_branch_status_icon": false
+  },
+  "project_panel": {
+    "button": true
+  },
+  "markdown_preview_code_font_family": "Operator Mono Lig",
+  "markdown_preview_font_family": "Tiempos Text",
+  "agent_ui_font_size": 14.0,
+  "ui_font_weight": 300.0,
+  "ui_font_family": "Söhne",
+  "buffer_line_height": "comfortable",
+  "git_panel": {
+    "group_by": "staging",
+    "sort_by": "path",
+    "tree_view": false
+  },
+  "diff_view_style": "unified",
+  "cli_default_open_behavior": "new_window",
+  "agent": {
+    "default_model": {
+      "speed": "standard",
+      "provider": "openai-subscribed",
+      "model": "gpt-5.6-luna",
+      "enable_thinking": true,
+      "effort": "xhigh"
+    },
+    "favorite_models": [
+      {
+        "provider": "openai-subscribed",
+        "model": "gpt-5.6-luna",
+        "enable_thinking": true,
+        "effort": "xhigh",
+        "speed": "standard"
+      }
+    ],
+    "model_parameters": []
+  },
+  "icon_theme": "Bearded Icon Theme",
+  "terminal": {
+    "font_size": 16.0,
+    "font_family": "Operator Mono Lig",
+    "font_features": {
+      "liga": true,
+      "dlig": true
+    },
+    "blinking": "on"
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  "base_keymap": "VSCode",
+  "preview_tabs": {
+    "enabled": false
+  },
+  "status_bar": {
+    "line_endings_button": false,
+    "cursor_position_button": true,
+    "active_language_button": true,
+    "experimental.show": true
+  },
+  "multi_cursor_modifier": "cmd_or_ctrl",
+  "scrollbar": {
+    "show": "never"
+  },
+  "minimap": {
+    "show": "never"
+  },
+  "autosave": "on_focus_change",
+  "buffer_font_family": "Operator Mono Lig",
+  "buffer_font_features": {
+    "liga": true,
+    "dlig": true
+  },
+  "buffer_font_weight": 400,
+  "file_types": {
+    "tailwindcss": [
+      "*.css"
+    ]
+  },
+  "colorize_brackets": true,
+  "auto_indent_on_paste": true,
+  "linked_edits": true,
+  "use_on_type_format": true,
+  "show_edit_predictions": true,
+  "semantic_tokens": "full",
+  "ensure_final_newline_on_save": true,
+  "format_on_save": "on",
+  "preferred_line_length": 120,
+  "soft_wrap": "editor_width",
+  "vim_mode": false,
+  "ui_font_size": 16.0,
+  "buffer_font_size": 16.0,
+  "theme": "Monokai Pro (CE)"
+}

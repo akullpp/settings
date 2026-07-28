@@ -26,8 +26,6 @@ brew "fzf"
 brew "gh"
 # Render Git diffs with clear syntax, line numbers, and navigation. GitHub: https://github.com/dandavison/delta
 brew "git-delta"
-# Provide a keyboard-driven terminal interface for common Git operations. GitHub: https://github.com/gitui-org/gitui
-brew "gitui"
 # Manage Kubernetes application packages and releases. GitHub: https://github.com/helm/helm
 brew "helm"
 # Benchmark command performance when checking shell and tool optimizations. GitHub: https://github.com/sharkdp/hyperfine
@@ -46,8 +44,6 @@ brew "lazygit"
 brew "libpq"
 # Install and select project-specific language runtimes from one configuration. GitHub: https://github.com/jdx/mise
 brew "mise"
-# Test MQTT integrations with broker and client command-line tools. GitHub: https://github.com/eclipse-mosquitto/mosquitto
-brew "mosquitto"
 # Provide the primary terminal editor while its personal configuration remains outside this repository. GitHub: https://github.com/neovim/neovim
 brew "neovim"
 # Inspect and render PDF files from scripts and the terminal. GitHub: https://poppler.freedesktop.org/
@@ -81,8 +77,6 @@ brew "zoxide"
 # Highlight valid and invalid shell syntax while commands are typed. GitHub: https://github.com/zsh-users/zsh-syntax-highlighting
 brew "zsh-syntax-highlighting"
 
-# Switch between open applications with a familiar window picker. GitHub: https://github.com/lwouis/alt-tab-macos
-cask "alt-tab"
 # Store passwords and passkeys in the existing cross-platform password manager. GitHub: https://github.com/bitwarden/clients
 cask "bitwarden"
 # Keep the Mac awake during long builds, transfers, and presentations. GitHub: https://www.caffeine-app.net/
@@ -101,8 +95,6 @@ cask "dbeaver-community"
 cask "figma"
 # Control per-application volume, equalization, and audio routing. GitHub: https://github.com/ronitsingh10/FineTune
 cask "finetune"
-# Keep Firefox available for browser compatibility testing. GitHub: https://www.mozilla.org/firefox/
-cask "firefox"
 # Provide the primary GPU-accelerated terminal application. GitHub: https://github.com/ghostty-org/ghostty
 cask "ghostty"
 # Synchronize selected files through the existing Google Drive account.
@@ -111,8 +103,6 @@ cask "google-drive"
 cask "google-chrome"
 # Store local credentials in the established open-source password manager. GitHub: https://keepassxc.org/
 cask "keepassxc"
-# Install the existing team communication client. GitHub: https://www.larksuite.com/
-cask "lark"
 # Track product and engineering work in the desktop client. GitHub: https://linear.app/
 cask "linear"
 # Provide the existing VPN client for private network access.

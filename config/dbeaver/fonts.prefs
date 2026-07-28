@@ -1,0 +1,4 @@
+org.eclipse.compare.contentmergeviewer.TextMergeViewer=1|Operator Mono Lig|13.0|0|COCOA|1|OperatorMonoLig-Book;
+org.eclipse.jface.textfont=1|Operator Mono Lig|13.0|0|COCOA|1|OperatorMonoLig-Book;
+org.eclipse.ui.workbench.texteditor.blockSelectionModeFont=1|Operator Mono Lig|13.0|0|COCOA|1|OperatorMonoLig-Book;
+org.jkiss.dbeaver.dbeaver.ui.fonts.monospace=1|Operator Mono Lig|13.0|0|COCOA|1|OperatorMonoLig-Book;
