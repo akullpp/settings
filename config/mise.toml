@@ -5,7 +5,9 @@ go = "latest"
 java = "temurin-25"
 # Track the supported Node.js LTS line for stable JavaScript and TypeScript tooling.
 node = "lts"
+"npm:@fission-ai/openspec" = "2.3.0"
 # Install the current Python release because projects can pin older versions locally when needed.
 python = "latest"
+uv = "latest"
 # Install the Vercel deployment CLI independently of the active Node.js version.
 vercel = "latest"

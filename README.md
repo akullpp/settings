@@ -9,7 +9,7 @@ Personal identity, credentials, tokens, absolute home paths, and Neovim configur
 1. Install [Homebrew](https://brew.sh/) with its official installer.
 2. From this repository, run `brew bundle --file Brewfile`. Homebrew installs applications and command-line tools.
 3. Launch Zen and DBeaver once so they create their profile and workspace.
-4. Run `./setup` to link the public configuration, apply the app preferences, make Zed the default for code and text files, and keep Zen as the web browser.
+4. Run `./setup` to link the public configuration, apply the app preferences, make Zed Preview the default for code and text files, and keep Zen as the web browser.
 5. Open a new login shell and run `mise install` to install Go, Java, Node.js, Python, and the Vercel CLI from [config/mise.toml](config/mise.toml).
 
 The Brewfile installs `mise` itself. mise owns the language runtimes, so the Brewfile intentionally does not install separate Homebrew copies of Go, Java, Node.js, or Python.
@@ -27,7 +27,7 @@ MacTeX changes the shell path through `/etc/paths.d`; restart the terminal after
 - Repeated runs leave correct links unchanged.
 - Package installation remains separate and explicit through `brew bundle`.
 
-The installer assumes Brewfile dependencies and initialized application profiles exist. It uses relative links to individual files and fails on conflicting destinations. When targeting the real home directory it also uses `duti` to make Zed the macOS handler for common code and text formats and Zen the handler for HTML and web links.
+The installer assumes Brewfile dependencies and initialized application profiles exist. It uses relative links to individual files and fails on conflicting destinations. When targeting the real home directory it also uses `duti` to make Zed Preview the macOS handler for common code and text formats and Zen the handler for HTML and web links.
 
 ## Read or install files manually
 
@@ -41,10 +41,11 @@ The repository uses visible names even when an application requires a hidden des
 | [`config/gitconfig`](config/gitconfig) | `~/.gitconfig` | Public Git behavior without identity |
 | [`config/bat/config`](config/bat/config) | `~/.config/bat/config` | Terminal ANSI colors inherited from Ghostty |
 | [`config/ghostty/config`](config/ghostty/config) | `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` | Ghostty font, Monokai Pro theme, and window behavior |
-| [`config/lazygit/config.yml`](config/lazygit/config.yml) | `~/.config/lazygit/config.yml` | Exact Monokai Pro colors for Lazygit |
 | [`config/mise.toml`](config/mise.toml) | `~/.config/mise/config.toml` | Go, Java, Node.js, Python, and Vercel CLI versions |
 | [`config/starship.toml`](config/starship.toml) | `~/.config/starship.toml` | Shell prompt |
-| [`config/zed/settings.json`](config/zed/settings.json) | `~/.config/zed/settings.json` | Zed fonts, Monokai Pro CE theme, and editor behavior |
+| [`config/zed/settings.json`](config/zed/settings.json) | `~/.config/zed/settings.json` | Zed Preview fonts, Monokai Pro CE theme, Vim mode, diagnostics, LSP, and Agent profiles |
+| [`config/zed/keymap.json`](config/zed/keymap.json) | `~/.config/zed/keymap.json` | Zed Preview tab switching with Cmd shortcuts |
+| [`config/zed/tasks.json`](config/zed/tasks.json) | `~/.config/zed/tasks.json` | Global Gradle and GitUI tasks |
 
 Zen's generated profile name is machine-specific, so the installer finds the active profile and links [`config/zen/user.js`](config/zen/user.js) there. DBeaver keeps fonts inside its workspace preferences, so the installer merges only the four font keys from [`config/dbeaver/fonts.prefs`](config/dbeaver/fonts.prefs).
 
@@ -55,7 +56,7 @@ Install the licensed Söhne, Tiempos Text, and Operator Mono Lig fonts separatel
 - Söhne is the application interface and sans-serif font.
 - Tiempos Text is the prose and serif font.
 - Operator Mono Lig is the code, terminal, SQL, and monospace font.
-- Ghostty supplies Monokai Pro's ANSI palette to bat and Delta. Lazygit stores its exact Monokai Pro colors directly.
+- Ghostty supplies Monokai Pro's ANSI palette to bat, Delta, and GitUI.
 
 Raw theme and font files remain local.
 

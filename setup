@@ -165,10 +165,11 @@ sources=(
   "config/zshrc"
   "config/zsh-plugins.txt"
   "config/gitconfig"
-  "config/lazygit/config.yml"
   "config/mise.toml"
   "config/starship.toml"
   "config/zed/settings.json"
+  "config/zed/keymap.json"
+  "config/zed/tasks.json"
 )
 
 targets=(
@@ -178,10 +179,11 @@ targets=(
   ".zshrc"
   ".zsh_plugins.txt"
   ".gitconfig"
-  ".config/lazygit/config.yml"
   ".config/mise/config.toml"
   ".config/starship.toml"
   ".config/zed/settings.json"
+  ".config/zed/keymap.json"
+  ".config/zed/tasks.json"
 )
 
 for index in "${!sources[@]}"; do
@@ -202,7 +204,7 @@ if [[ "$target_root" == "$home_root" ]]; then
   )
 
   for type in "${zed_types[@]}"; do
-    run duti -s dev.zed.Zed "$type" all
+    run duti -s dev.zed.Zed-Preview "$type" all
   done
 
   run duti -s app.zen-browser.zen public.html all

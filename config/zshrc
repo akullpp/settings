@@ -1,9 +1,16 @@
+# OPENSPEC:START
+# OpenSpec shell completions configuration
+fpath=("/Users/andreaskull/.zsh/completions" $fpath)
+autoload -Uz compinit
+compinit
+# OPENSPEC:END
+
 # Stop immediately when this file is sourced by a non-interactive shell.
 [[ -o interactive ]] || return
 
 # Enable the built-in startup profiler only when explicitly requested with ZSH_PROFILE=1.
 if [[ ${ZSH_PROFILE:-0} == 1 ]]; then
-  zmodload zsh/zprof
+    zmodload zsh/zprof
 fi
 
 # Keep shell caches and state under the standard XDG locations.
@@ -12,7 +19,7 @@ mkdir -p "$XDG_CACHE_HOME/zsh" "$XDG_STATE_HOME/zsh"
 # Let bat exit immediately when output fits on one screen.
 export BAT_PAGER="less -FRX"
 # Use Zed for programs that open an editor and wait for editing to finish.
-export EDITOR="zed --wait"
+export EDITOR="zed-preview --wait"
 # Make less handle short output, colors, and interrupted pipes cleanly.
 export LESS="-FRX"
 # Render manual pages through bat for readable syntax and paging.
@@ -20,7 +27,7 @@ export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 # Use less as the general-purpose pager.
 export PAGER="less"
 # Use Zed when a program specifically requests a visual editor.
-export VISUAL="zed --wait"
+export VISUAL="zed-preview --wait"
 
 # Treat path punctuation as word boundaries so Option-Arrow moves through path components.
 WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
@@ -95,9 +102,9 @@ zstyle ':completion:*' verbose true
 [[ -n ${LS_COLORS:-} ]] && zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 # Match completion candidates case-insensitively and across common separators.
 zstyle ':completion:*' matcher-list \
-  'm:{a-zA-Z}={A-Za-z}' \
-  'r:|[._-]=* r:|=*' \
-  'l:|=* r:|=*'
+    'm:{a-zA-Z}={A-Za-z}' \
+    'r:|[._-]=* r:|=*' \
+    'l:|=* r:|=*'
 # Display completion group descriptions in yellow.
 zstyle ':completion:*:descriptions' format '%F{yellow}-- %d --%f'
 # Display a clear red message when completion finds nothing.
@@ -120,13 +127,13 @@ autoload -Uz compinit
 ZSH_COMPDUMP="$XDG_CACHE_HOME/zsh/zcompdump-$ZSH_VERSION"
 # Trust a current dump, but rebuild it whenever the plugin list changes.
 if [[ -r "$ZSH_COMPDUMP" && "$ZSH_COMPDUMP" -nt "${ZDOTDIR:-$HOME}/.zsh_plugins.txt" ]]; then
-  compinit -C -d "$ZSH_COMPDUMP"
+    compinit -C -d "$ZSH_COMPDUMP"
 else
-  compinit -d "$ZSH_COMPDUMP"
+    compinit -d "$ZSH_COMPDUMP"
 fi
 # Compile the completion dump when needed so later shells load it faster.
-if [[ -s "$ZSH_COMPDUMP" && ( ! -s "$ZSH_COMPDUMP.zwc" || "$ZSH_COMPDUMP" -nt "$ZSH_COMPDUMP.zwc" ) ]]; then
-  zcompile "$ZSH_COMPDUMP"
+if [[ -s "$ZSH_COMPDUMP" && (! -s "$ZSH_COMPDUMP.zwc" || "$ZSH_COMPDUMP" -nt "$ZSH_COMPDUMP.zwc") ]]; then
+    zcompile "$ZSH_COMPDUMP"
 fi
 
 # Search backward for history matching the current command prefix.
@@ -151,19 +158,19 @@ export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --group-directories-first
 # Preview text files with line numbers and allow toggling the preview pane.
 export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:300 {}' --bind 'ctrl-/:change-preview-window(down|hidden|)'"
 # Load fzf widgets only when zsh has an interactive line editor attached to a real terminal.
-if (( $+commands[fzf] )) && [[ -o zle && -t 0 && -t 1 ]]; then
-  source <(fzf --zsh)
+if (($+commands[fzf])) && [[ -o zle && -t 0 && -t 1 ]]; then
+    source <(fzf --zsh)
 fi
 
 # Activate mise so project-specific runtime versions update when directories change.
-(( $+commands[mise] )) && eval "$(mise activate zsh)"
+(($+commands[mise])) && eval "$(mise activate zsh)"
 # Use zoxide as cd for a human terminal while keeping predictable cd behavior for coding agents.
-if (( $+commands[zoxide] )); then
-  if [[ -z ${AI_AGENT:-} && -t 0 && -t 1 ]]; then
-    eval "$(zoxide init zsh --cmd cd)"
-  else
-    eval "$(zoxide init zsh)"
-  fi
+if (($+commands[zoxide])); then
+    if [[ -z ${AI_AGENT:-} && -t 0 && -t 1 ]]; then
+        eval "$(zoxide init zsh --cmd cd)"
+    else
+        eval "$(zoxide init zsh)"
+    fi
 fi
 
 # Move up one directory with a short command.
@@ -182,14 +189,16 @@ alias check='shellcheck'
 alias gp='git pull'
 # Show Git status without relying on a custom Git alias.
 alias gs='git status'
+# Add all changes to the staging area.
+alias ga='git add .'
 # List all files with details, including hidden entries.
 alias la='eza -la'
 # Count lines with a short command.
 alias len='wc -l'
-# Open lazygit from either the shell or an editor terminal.
-alias lg='lazygit'
-# List files with useful details.
-alias ll='eza -l'
+# Open the terminal Git interface.
+alias g='gitui'
+# List files with folders first and case-insensitive name order.
+alias ll='eza -l --group-directories-first --sort=name'
 # Restart the current shell so every configuration file reloads cleanly.
 alias src='exec zsh'
 # Display a readable directory tree with folders first.
@@ -199,69 +208,93 @@ alias uuid='uuidgen'
 # Open Neovim with a single key.
 alias v='nvim'
 # Open Zed with a single key.
-alias z='zed'
+alias z='zed-preview'
 
 # Replace familiar commands only in a real human terminal so scripts and agents keep standard behavior.
 if [[ -z ${AI_AGENT:-} && -t 0 && -t 1 ]]; then
-  # Use bat for interactive file display while scripts keep the system cat.
-  (( $+commands[bat] )) && alias cat='bat'
-  # Use duf for readable interactive disk summaries while scripts keep the system df.
-  (( $+commands[duf] )) && alias df='duf'
-  # Use ripgrep for fast interactive searches while scripts keep standard grep behavior.
-  (( $+commands[rg] )) && alias grep='rg'
-  # Use eza for readable interactive listings while scripts keep the system ls.
-  (( $+commands[eza] )) && alias ls='eza'
-  # Use concise tldr examples for interactive help while scripts can still call man directly.
-  (( $+commands[tldr] )) && alias man='tldr'
-  # Use procs for readable process inspection while scripts keep the system ps.
-  (( $+commands[procs] )) && alias ps='procs'
-  # Provide an explicitly safe removal command that sends files to Trash.
-  (( $+commands[trash] )) && alias rms='trash'
+    # Use bat for interactive file display while scripts keep the system cat.
+    (($+commands[bat])) && alias cat='bat'
+    # Use duf for readable interactive disk summaries while scripts keep the system df.
+    (($+commands[duf])) && alias df='duf'
+    # Use ripgrep for fast interactive searches while scripts keep standard grep behavior.
+    (($+commands[rg])) && alias grep='rg'
+    # Use eza for readable interactive listings while scripts keep the system ls.
+    (($+commands[eza])) && alias ls='eza --group-directories-first --sort=name'
+    # Use concise tldr examples for interactive help while scripts can still call man directly.
+    (($+commands[tldr])) && alias man='tldr'
+    # Use procs for readable process inspection while scripts keep the system ps.
+    (($+commands[procs])) && alias ps='procs'
+    # Provide an explicitly safe removal command that sends files to Trash.
+    (($+commands[trash])) && alias rms='trash'
 
-  # Prefer bottom for system monitoring and fall back to glances when available.
-  if (( $+commands[btm] )); then
-    alias top='btm'
-  elif (( $+commands[glances] )); then
-    alias top='glances'
-  fi
+    # Prefer bottom for system monitoring and fall back to glances when available.
+    if (($+commands[btm])); then
+        alias top='btm'
+    elif (($+commands[glances])); then
+        alias top='glances'
+    fi
 fi
 
 # Create a directory and enter it while handling missing arguments safely.
 mkcd() {
-  [[ -n ${1:-} ]] || { print -u2 'Usage: mkcd <directory>'; return 2; }
-  mkdir -p -- "$1" && cd -- "$1"
+    [[ -n ${1:-} ]] || {
+        print -u2 'Usage: mkcd <directory>'
+        return 2
+    }
+    mkdir -p -- "$1" && cd -- "$1"
 }
 
 # Download a public project template over verified HTTPS and retain the previous local file as a backup.
 fetch-config() {
-  local name=${1:-}
-  local target=${2:-}
-  local source tmp backup
+    local name=${1:-}
+    local target=${2:-}
+    local source tmp backup
 
-  [[ -n "$name" ]] || { print -u2 'Usage: fetch-config <editorconfig|gitattributes|lint-staged|prettier> [target]'; return 2; }
-  case "$name" in
-    editorconfig) source=editorconfig; target=${target:-.editorconfig} ;;
-    gitattributes) source=gitattributes; target=${target:-.gitattributes} ;;
-    lint-staged) source=lint-staged.config.cjs; target=${target:-lint-staged.config.cjs} ;;
-    prettier) source=prettier.config.cjs; target=${target:-prettier.config.cjs} ;;
-    *) print -u2 "Unknown template: $name"; return 2 ;;
-  esac
+    [[ -n "$name" ]] || {
+        print -u2 'Usage: fetch-config <editorconfig|gitattributes|lint-staged|prettier> [target]'
+        return 2
+    }
+    case "$name" in
+    editorconfig)
+        source=editorconfig
+        target=${target:-.editorconfig}
+        ;;
+    gitattributes)
+        source=gitattributes
+        target=${target:-.gitattributes}
+        ;;
+    lint-staged)
+        source=lint-staged.config.cjs
+        target=${target:-lint-staged.config.cjs}
+        ;;
+    prettier)
+        source=prettier.config.cjs
+        target=${target:-prettier.config.cjs}
+        ;;
+    *)
+        print -u2 "Unknown template: $name"
+        return 2
+        ;;
+    esac
 
-  tmp=$(mktemp "${TMPDIR:-/tmp}/fetch-config.XXXXXX") || return
-  if ! curl --proto '=https' --tlsv1.2 -fsSL \
-    "https://raw.githubusercontent.com/akullpp/settings/master/templates/$source" -o "$tmp"; then
-    rm -f -- "$tmp"
-    return 1
-  fi
+    tmp=$(mktemp "${TMPDIR:-/tmp}/fetch-config.XXXXXX") || return
+    if ! curl --proto '=https' --tlsv1.2 -fsSL \
+        "https://raw.githubusercontent.com/akullpp/settings/master/templates/$source" -o "$tmp"; then
+        rm -f -- "$tmp"
+        return 1
+    fi
 
-  if [[ -e "$target" ]]; then
-    backup="${target}.bak.$(date +%Y%m%d-%H%M%S)"
-    cp -p -- "$target" "$backup" || { rm -f -- "$tmp"; return 1; }
-    print "Backed up $target -> $backup"
-  fi
+    if [[ -e "$target" ]]; then
+        backup="${target}.bak.$(date +%Y%m%d-%H%M%S)"
+        cp -p -- "$target" "$backup" || {
+            rm -f -- "$tmp"
+            return 1
+        }
+        print "Backed up $target -> $backup"
+    fi
 
-  mv -- "$tmp" "$target"
-  print "Updated $target"
+    mv -- "$tmp" "$target"
+    print "Updated $target"
 }
 
 # Load private machine-specific helpers without publishing them in this repository.
@@ -276,8 +309,16 @@ source "$HOMEBREW_PREFIX/opt/zsh-syntax-highlighting/share/zsh-syntax-highlighti
 
 # Print the startup profile at the end so it includes every initialization step.
 if [[ ${ZSH_PROFILE:-0} == 1 ]]; then
-  zprof
+    zprof
 fi
 
 # Avoid leaking setup-only variables into interactive commands.
 unset local_zshrc
+
+# pi: only process-task tools from pi-background-tasks (no delegate/fusion/attested)
+export PI_BG_FEATURES=process,attribution
+alias v1-claude='claude'
+alias cx-claude='CLAUDE_CONFIG_DIR="$HOME/.claude-second" claude --mcp-config="$HOME/.claude.json" --settings "{\"syncClaudeAiSkills\":false,\"syncClaudeAiPlugins\":false}"'
+
+# Unity CLI
+. "/Users/andreaskull/.unity/env"

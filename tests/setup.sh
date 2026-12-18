@@ -24,8 +24,9 @@ printf '%s\n' \
 [[ -L "$test_home/.zshrc" ]]
 [[ -L "$test_home/.gitconfig" ]]
 [[ -L "$test_home/.config/bat/config" ]]
-[[ -L "$test_home/.config/lazygit/config.yml" ]]
 [[ -L "$test_home/.config/zed/settings.json" ]]
+[[ -L "$test_home/.config/zed/keymap.json" ]]
+[[ -L "$test_home/.config/zed/tasks.json" ]]
 [[ -L "$test_home/Library/Application Support/com.mitchellh.ghostty/config.ghostty" ]]
 [[ -L "$test_home/Library/Application Support/zen/Profiles/test.default/user.js" ]]
 grep -Fq \
@@ -33,9 +34,9 @@ grep -Fq \
   "$test_home/Library/DBeaverData/workspace6/.metadata/.plugins/org.eclipse.core.runtime/.settings/org.eclipse.ui.workbench.prefs"
 
 dry_output=$(HOME="$test_home" "$repo/setup" --dry)
-[[ "$dry_output" == *"duti -s dev.zed.Zed public.plain-text all"* ]]
-[[ "$dry_output" == *"duti -s dev.zed.Zed .md all"* ]]
-[[ "$dry_output" != *"duti -s dev.zed.Zed .html all"* ]]
+[[ "$dry_output" == *"duti -s dev.zed.Zed-Preview public.plain-text all"* ]]
+[[ "$dry_output" == *"duti -s dev.zed.Zed-Preview .md all"* ]]
+[[ "$dry_output" != *"duti -s dev.zed.Zed-Preview .html all"* ]]
 [[ "$dry_output" == *"duti -s app.zen-browser.zen public.html all"* ]]
 
 if "$repo/setup" --target "$missing_home" >/dev/null 2>&1; then

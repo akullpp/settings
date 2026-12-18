@@ -1,0 +1,23 @@
+[
+  {
+    "label": "Gradle: test",
+    "command": "./gradlew test",
+    "reveal": "always",
+    "hide": "never",
+    "save": "all"
+  },
+  {
+    "label": "Gradle: build",
+    "command": "./gradlew build",
+    "reveal": "always",
+    "hide": "never",
+    "save": "all"
+  },
+  {
+    "label": "GitUI",
+    "command": "gitui",
+    "reveal": "always",
+    "hide": "never",
+    "save": "none"
+  }
+]
